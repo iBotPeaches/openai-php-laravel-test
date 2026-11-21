@@ -23,6 +23,7 @@
 | `app:chat-image-test` | Test chat with image input. |
 | `app:chat-request-file-attachment-test` | Test chat with file attachment. |
 | `app:chat-stream-include-usage-test` | Command description |
+| `app:chat-stored-completions-test` | Test stored chat completions: create with store, retrieve, update metadata, list with filters and pagination, then delete. |
 | `app:chatsearch-test` | Test chat with web search capabilities. |
 | `app:completion-streamed-test` | Stream test with usage inclusion. |
 | `app:completion-test` | Command description |

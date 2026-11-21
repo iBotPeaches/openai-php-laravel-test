@@ -10,6 +10,8 @@ trait RetriesUntilReady
     /**
      * Retry a read until it is ready, because reads that follow a write are eventually consistent.
      *
+     * The wait starts at $seconds and is multiplied by $backoff after each attempt, up to $maxSeconds.
+     *
      * @template TResult
      *
      * @param  callable(): TResult  $read
@@ -21,11 +23,14 @@ trait RetriesUntilReady
         callable $read,
         ?callable $ready = null,
         int $attempts = 10,
-        int $seconds = 2,
+        float $seconds = 2,
         ?callable $retryIf = null,
+        float $backoff = 1.0,
+        float $maxSeconds = 30,
     ): mixed {
         $ready ??= static fn (): bool => true;
         $retryIf ??= static fn (): bool => true;
+        $delay = (float) $seconds;
 
         for ($attempt = 1; $attempt <= $attempts; $attempt++) {
             try {
@@ -44,8 +49,14 @@ trait RetriesUntilReady
                 $status = $e->getMessage();
             }
 
-            $this->comment("Waiting (attempt {$attempt} of {$attempts})...".($status !== null ? " [{$status}]" : ''));
-            sleep($seconds);
+            if ($attempt === $attempts) {
+                break;
+            }
+
+            $wait = min($delay, $maxSeconds);
+            $this->comment("Waiting {$wait}s (attempt {$attempt} of {$attempts})...".($status !== null ? " [{$status}]" : ''));
+            usleep((int) ($wait * 1_000_000));
+            $delay *= $backoff;
         }
 
         throw new RuntimeException('The resource never became ready.');
