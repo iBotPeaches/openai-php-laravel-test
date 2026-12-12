@@ -18,12 +18,12 @@
         "php": "^8.4",
         "ext-pdo": "*",
         "ext-zip": "*",
-        "laravel/framework": "^12.0",
+        "laravel/framework": "^13.0",
         "laravel/telescope": "^5.11",
-        "laravel/tinker": "^2.10.1",
+        "laravel/tinker": "^3.0",
         "nyholm/psr7": "^1.8",
         "openai-php/laravel": "*",
-        "swisnl/laravel-psr-http-client-bridge": "^0.2.1",
+        "swisnl/laravel-psr-http-client-bridge": "^1.0",
         "symfony/psr-http-message-bridge": "^8.0"
     },
     "require-dev": {
