@@ -22,8 +22,8 @@
 | `app:chat-image-nano-banana-test` | Chat image using LiteLLM Nano model. |
 | `app:chat-image-test` | Test chat with image input. |
 | `app:chat-request-file-attachment-test` | Test chat with file attachment. |
-| `app:chat-stream-include-usage-test` | Command description |
 | `app:chat-stored-completions-test` | Test stored chat completions: create with store, retrieve, update metadata, list with filters and pagination, then delete. |
+| `app:chat-stream-include-usage-test` | Command description |
 | `app:chatsearch-test` | Test chat with web search capabilities. |
 | `app:completion-streamed-test` | Stream test with usage inclusion. |
 | `app:completion-test` | Command description |
@@ -39,6 +39,7 @@
 | `app:model-test` | List available models from OpenAI |
 | `app:moderation-test` | Command description |
 | `app:multipart-nested-params-test` | Test nested parameters of multipart requests: keyed objects, numeric values and lists. |
+| `app:realtime-client-secret-test` | Test GA realtime client secrets: create with defaults, a realtime voice session with expiry, and a transcription session. |
 | `app:realtime-token-test` | Command description |
 | `app:responses-basic-test` | Command description |
 | `app:responses-cancel-test` | Command description |
