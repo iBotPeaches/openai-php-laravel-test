@@ -64,6 +64,7 @@
 | `app:responses-vector-search-test` | Command description |
 | `app:responses-web-search-test` | Testing include of web search result sources |
 | `app:skills-test` | Comprehensive test of skills and skill versions. |
+| `app:uploads-test` | Test the Uploads API: create, send a file in parts, complete, then cancel a second upload. |
 | `app:vaults-test` | Test the Vaults API (beta): vaults and credentials of every auth type. |
 | `app:vector-store-create-delete-test` | Creates a vector store with no description and then deletes it |
 
