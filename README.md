@@ -29,6 +29,7 @@
 | `app:completion-test` | Command description |
 | `app:container-file-object-test` | Command description |
 | `app:container-test` | Command description |
+| `app:content-provenance-checks-test` | Test the Content Provenance Checks API against a local image, local audio, a freshly generated image and an unsupported file. |
 | `app:conversation-test` | Comprehensive test of conversations. |
 | `app:decisions-test` | Test the Decisions API with predicate, choice and score questions over text and image input. |
 | `app:file-list-test` | Test listing files to confirm pagination fields are present. |
