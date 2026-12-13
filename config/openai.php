@@ -17,6 +17,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | OpenAI Admin API Key
+    |--------------------------------------------------------------------------
+    |
+    | The organization usage and costs endpoints need an admin API key
+    | instead of a standard one. It is only used by app:usage-test.
+    */
+
+    'admin_key' => env('OPENAI_ADMIN_KEY'),
+
+    /*
+    |--------------------------------------------------------------------------
     | OpenAI API Project
     |--------------------------------------------------------------------------
     |
