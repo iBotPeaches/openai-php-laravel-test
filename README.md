@@ -11,6 +11,7 @@
 | Command | Description |
 |---|---|
 | `app:agent-env-session-test` | Test Agent Environments and Sessions (beta) together: template, prewarmed environment, session, files and events. |
+| `app:agent-session-stream-test` | Test Agent Session streaming (beta): create a session streamed, then stream the events of a follow-up turn. |
 | `app:agent-environments-test` | Test the Agent Environments API (beta): templates, environments and files. |
 | `app:agents-test` | Test the Agents API (beta): create, list, retrieve, update and delete. |
 | `app:assistant-reasoning-create` | Create and delete a reasoning assistant. |
