@@ -11,8 +11,8 @@
 | Command | Description |
 |---|---|
 | `app:agent-env-session-test` | Test Agent Environments and Sessions (beta) together: template, prewarmed environment, session, files and events. |
-| `app:agent-session-stream-test` | Test Agent Session streaming (beta): create a session streamed, then stream the events of a follow-up turn. |
 | `app:agent-environments-test` | Test the Agent Environments API (beta): templates, environments and files. |
+| `app:agent-session-stream-test` | Test Agent Session streaming (beta): create a session streamed, then stream the events of a follow-up turn. |
 | `app:agents-test` | Test the Agents API (beta): create, list, retrieve, update and delete. |
 | `app:assistant-reasoning-create` | Create and delete a reasoning assistant. |
 | `app:audio-stream-transcription-test` | Test audio transcription using streamed responses. |
@@ -43,6 +43,7 @@
 | `app:multipart-nested-params-test` | Test nested parameters of multipart requests: keyed objects, numeric values and lists. |
 | `app:realtime-client-secret-test` | Test GA realtime client secrets: create with defaults, a realtime voice session with expiry, and a transcription session. |
 | `app:realtime-token-test` | Command description |
+| `app:request-encoding-test` | Assert lists and booleans go over the wire like the official SDKs (key[]=, true/false) in queries and multipart bodies. |
 | `app:responses-basic-test` | Command description |
 | `app:responses-cancel-test` | Command description |
 | `app:responses-code-interpreter-background-test` | Command description |
