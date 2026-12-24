@@ -53,7 +53,7 @@ class ResponsesInputFileUrlTest extends Command
             $content = [
                 ['type' => 'input_text', 'text' => 'Describe in one short sentence each thing I attached.'],
                 ['type' => 'input_file', 'file_url' => $this->option('file-url')],
-                ['type' => 'input_file', 'file_id' => $textFileId],
+                ['type' => 'input_file', 'file_id' => $textFileId, 'detail' => 'high'],
                 ['type' => 'input_image', 'file_id' => $imageFileId],
                 ['type' => 'input_image', 'image_url' => $this->option('image-url')],
             ];
@@ -130,12 +130,16 @@ class ResponsesInputFileUrlTest extends Command
         $this->check('file by url: fileUrl set', ($fileByUrl->fileUrl ?? null) === $this->option('file-url'));
         $this->check('file by url: fileId null', $fileByUrl->fileId === null);
         $this->check('file by url: toArray has file_url', ($fileByUrl->toArray()['file_url'] ?? null) === $this->option('file-url'));
+        $this->check('file by url: detail defaults to auto', ($fileByUrl->detail ?? null) === 'auto');
+        $this->check('file by url: toArray has detail', ($fileByUrl->toArray()['detail'] ?? null) === 'auto');
         $this->line('  filename: '.var_export($fileByUrl->filename, true));
 
         $this->check('file by id is an input file', $fileById instanceof InputMessageContentInputFile);
         $this->check('file by id: fileId set', $fileById->fileId === $pdfFileId);
         $this->check('file by id: fileUrl null', ($fileById->fileUrl ?? null) === null);
         $this->check('file by id: toArray has no file_url', ! array_key_exists('file_url', $fileById->toArray()));
+        $this->check('file by id: detail echoed as high', ($fileById->detail ?? null) === 'high');
+        $this->check('file by id: toArray has detail', ($fileById->toArray()['detail'] ?? null) === 'high');
         $this->line('  filename: '.var_export($fileById->filename, true));
 
         $this->check('image by id is an input image', $imageById instanceof InputMessageContentInputImage);
