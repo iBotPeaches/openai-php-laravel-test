@@ -36,6 +36,7 @@
 | `app:conversation-test` | Comprehensive test of conversations. |
 | `app:decisions-test` | Test the Decisions API with predicate, choice and score questions over text and image input. |
 | `app:file-list-test` | Test listing files to confirm pagination fields are present. |
+| `app:file-upload-test` | Post browser-style uploads to the /upload form and hand them to the client in every way (the upload itself, path, string, stream, PSR-7, storage, File::from), checking the file name sent and whether the API takes it. |
 | `app:fine-tuning-test` | Command description |
 | `app:image-edit-stream-test` | Stream events for an image edit. |
 | `app:image-edit-test` | Command description |
