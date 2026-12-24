@@ -54,6 +54,7 @@
 | `app:responses-computer-test` | Test the Responses API computer tool: batched actions, the preview tool, screenshot replies and round trips. |
 | `app:responses-function-test` | Test function calling with the responses endpoint. |
 | `app:responses-image-generation-test` | Command description |
+| `app:responses-input-file-url-test` | Test listing response input items and conversation items holding a file by url, a file by id, an image by file id and an image by url. |
 | `app:responses-input-tokens-test` | Test the Responses API input token count endpoint against string, message and tool input, and compare it with a real response. |
 | `app:responses-mcp-connector-test` | Test for Model Context Protocol (MCP) via Connectors |
 | `app:responses-mcp-require-approval-test` | Test for Model Context Protocol (MCP) |
