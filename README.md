@@ -67,6 +67,7 @@
 | `app:responses-stream-mcp-test` | Test for Model Context Protocol (MCP) |
 | `app:responses-test` | Command description |
 | `app:responses-vector-search-test` | Command description |
+| `app:responses-web-search-action-test` | Test that web search actions (search, open_page, find_in_page) keep their queries, url and pattern on create, retrieve, stream and input item listing. |
 | `app:responses-web-search-test` | Testing include of web search result sources |
 | `app:skills-test` | Comprehensive test of skills and skill versions. |
 | `app:uploads-test` | Test the Uploads API: create, send a file in parts, complete, then cancel a second upload. |
