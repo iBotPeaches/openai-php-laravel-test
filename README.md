@@ -12,6 +12,7 @@
 |---|---|
 | `app:agent-env-session-test` | Test Agent Environments and Sessions (beta) together: template, prewarmed environment, session, files and events. |
 | `app:agent-environments-test` | Test the Agent Environments API (beta): templates, environments and files. |
+| `app:agent-history-stores-test` | Test Agent History Stores (beta): stores, and the sessions a store indexes through the history tool. |
 | `app:agent-memory-stores-test` | Test Agent Memory Stores (beta): stores, notes and the optimistic locking of note revisions. |
 | `app:agent-session-stream-test` | Test Agent Session streaming (beta): create a session streamed, then stream the events of a follow-up turn. |
 | `app:agents-test` | Test the Agents API (beta): create, list, retrieve, update and delete. |
