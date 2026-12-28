@@ -21,6 +21,7 @@
 | `app:audio-transcribe-diarize-test` | Transcribe audio with speaker diarization. |
 | `app:audio-transcribe-dynamic-response-test` | Audio transcription with different response formats. |
 | `app:audio-translate-dynamic-response-test` | Audio translation with different response formats. |
+| `app:batches-usage-test` | Test that a batch keeps its model and token usage when created, retrieved, listed and cancelled. |
 | `app:chat-audio-test` | Test chat with audio response. |
 | `app:chat-image-nano-banana-test` | Chat image using LiteLLM Nano model. |
 | `app:chat-image-test` | Test chat with image input. |
