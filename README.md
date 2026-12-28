@@ -68,6 +68,7 @@
 | `app:responses-stream-code-interpreter-test` | Command description |
 | `app:responses-stream-mcp-test` | Test for Model Context Protocol (MCP) |
 | `app:responses-test` | Command description |
+| `app:responses-text-verbosity-test` | Test that the text verbosity of a response is read from text.verbosity when created, retrieved and streamed. |
 | `app:responses-vector-search-test` | Command description |
 | `app:responses-web-search-action-test` | Test that web search actions (search, open_page, find_in_page) keep their queries, url and pattern on create, retrieve, stream and input item listing. |
 | `app:responses-web-search-test` | Testing include of web search result sources |
