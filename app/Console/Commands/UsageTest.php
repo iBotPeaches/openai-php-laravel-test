@@ -7,6 +7,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 use OpenAI;
 use OpenAI\Contracts\ClientContract;
+use OpenAI\Exceptions\ErrorException;
 use OpenAI\Responses\Usage\UsageAudioSpeechesResult;
 use OpenAI\Responses\Usage\UsageAudioTranscriptionsResult;
 use OpenAI\Responses\Usage\UsageCodeInterpreterSessionsResult;
@@ -20,6 +21,9 @@ use OpenAI\Responses\Usage\UsageModerationsResult;
 use OpenAI\Responses\Usage\UsageResponse;
 use OpenAI\Responses\Usage\UsageVectorStoresResult;
 use OpenAI\Responses\Usage\UsageWebSearchCallsResult;
+use Psr\Http\Client\ClientInterface;
+use Psr\Http\Message\RequestInterface;
+use Psr\Http\Message\ResponseInterface;
 use Swis\Laravel\Bridge\PsrHttpClient\Client;
 use Throwable;
 
@@ -68,11 +72,34 @@ class UsageTest extends Command
         }
 
         $this->adminKey = $adminKey;
-        $this->client = OpenAI::factory()
-            ->withApiKey($adminKey)
+
+        // The Laravel package has no admin key setting yet, so the client is built here:
+        // the standard key for everything, and the admin key only for usage and costs.
+        $http = new class(new Client) implements ClientInterface
+        {
+            /** @var list<array{string, string, string}> */
+            public array $sent = [];
+
+            public function __construct(private readonly ClientInterface $inner) {}
+
+            public function sendRequest(RequestInterface $request): ResponseInterface
+            {
+                $this->sent[] = [$request->getUri()->getPath(), $request->getHeaderLine('Authorization'), $request->getHeaderLine('X-Usage-Test')];
+
+                return $this->inner->sendRequest($request);
+            }
+        };
+
+        $factory = OpenAI::factory()
+            ->withApiKey((string) config('openai.api_key'))
             ->withOrganization(config('openai.organization'))
-            ->withHttpClient(new Client)
-            ->make();
+            ->withHttpClient($http);
+
+        $this->info('--- Admin key next to the API key ---');
+        $this->adminKeyRouting($factory->make(), (clone $factory)->withAdminApiKey($adminKey)->make(), $http);
+        $this->newLine();
+
+        $this->client = (clone $factory)->withAdminApiKey($adminKey)->make();
 
         $days = max(1, (int) $this->option('days'));
         $startTime = strtotime("-{$days} days");
@@ -245,11 +272,22 @@ class UsageTest extends Command
         $dropped = array_diff(array_keys($raw->json()), array_keys($parsed));
         $changed = [];
 
+        // The order of the results in a bucket is not stable between two requests, so they are matched by their group.
+        $group = static fn (array $result): string => json_encode(array_map(
+            static fn (string $key): mixed => $result[$key] ?? null,
+            ['project_id', 'model', 'line_item', 'vector_store_id', 'user_id', 'api_key_id', 'batch', 'service_tier'],
+        ));
+
         foreach ($raw->json('data') as $i => $rawBucket) {
             $dropped = [...$dropped, ...array_map(static fn (string $key): string => "bucket.{$key}", array_diff(array_keys($rawBucket), array_keys($parsed['data'][$i] ?? [])))];
 
-            foreach ($rawBucket['results'] as $j => $rawResult) {
-                $parsedResult = $parsed['data'][$i]['results'][$j] ?? null;
+            $parsedResults = [];
+            foreach ($parsed['data'][$i]['results'] ?? [] as $parsedResult) {
+                $parsedResults[$group($parsedResult)] = $parsedResult;
+            }
+
+            foreach ($rawBucket['results'] as $rawResult) {
+                $parsedResult = $parsedResults[$group($rawResult)] ?? null;
                 if ($parsedResult === null) {
                     continue; // The usage moved between the two requests.
                 }
@@ -260,7 +298,7 @@ class UsageTest extends Command
                     } elseif (is_array($value)) {
                         $dropped = [...$dropped, ...array_map(static fn (string $nested): string => "result.{$key}.{$nested}", array_diff(array_keys($value), array_keys($parsedResult[$key])))];
                     } elseif ($value !== $parsedResult[$key] && ! (is_numeric($value) && is_numeric($parsedResult[$key]))) {
-                        $changed[] = "result.{$key} (".gettype($value).' → '.gettype($parsedResult[$key]).')';
+                        $changed[] = "result.{$key} (".var_export($value, true).' → '.var_export($parsedResult[$key], true).')';
                     }
                 }
             }
@@ -270,6 +308,51 @@ class UsageTest extends Command
         $changed = array_unique($changed);
         $this->check('no raw fields dropped'.($dropped === [] ? '' : ': '.implode(', ', $dropped)), $dropped === []);
         $this->check('no raw values changed'.($changed === [] ? '' : ': '.implode(', ', $changed)), $changed === []);
+    }
+
+    /**
+     * Checks which key each request is sent with, with and without an admin key on the client.
+     */
+    private function adminKeyRouting(ClientContract $standardOnly, ClientContract $withAdmin, object $http): void
+    {
+        $standard = 'Bearer '.config('openai.api_key');
+        $admin = 'Bearer '.$this->adminKey;
+        $parameters = ['start_time' => strtotime('-1 day'), 'limit' => 1];
+        $last = static fn (): array => $http->sent[array_key_last($http->sent)];
+
+        try {
+            $withAdmin->models()->list();
+            $this->check('models are listed with the standard key', $last()[1] === $standard);
+
+            $withAdmin->usage()->costs($parameters);
+            $this->check('costs are read with the admin key', $last()[1] === $admin && str_ends_with($last()[0], '/organization/costs'));
+
+            $withAdmin->usage()->completions($parameters);
+            $this->check('usage is read with the admin key', $last()[1] === $admin);
+
+            $withAdmin->models()->list();
+            $this->check('the standard key is used again afterwards', $last()[1] === $standard);
+
+            $withHeader = $withAdmin->withHttpHeaders(['X-Usage-Test' => 'yes']);
+            $withHeader->usage()->costs($parameters);
+            $this->check('withHttpHeaders keeps the admin key and adds the header', $last()[1] === $admin && $last()[2] === 'yes');
+            $withHeader->models()->list();
+            $this->check('withHttpHeaders keeps the standard key and adds the header', $last()[1] === $standard && $last()[2] === 'yes');
+
+            $withAdmin->usage()->costs($parameters);
+            $this->check('the original client is not changed by withHttpHeaders', $last()[1] === $admin && $last()[2] === '');
+        } catch (Throwable $e) {
+            $this->failed(get_class($e).': '.$e->getMessage());
+        }
+
+        try {
+            $standardOnly->usage()->costs($parameters);
+            $this->warn('the standard key can read the costs, so the fallback could not be told apart from the admin key');
+        } catch (ErrorException $e) {
+            $this->check('without an admin key the standard key is used: '.$e->getMessage(), $last()[1] === $standard);
+        } catch (Throwable $e) {
+            $this->failed(get_class($e).': '.$e->getMessage());
+        }
     }
 
     private function paginate(int $startTime, int $pages): void
