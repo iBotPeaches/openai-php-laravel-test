@@ -83,5 +83,6 @@
 | `app:usage-test` | Test the organization usage and costs endpoints (admin key): costs, pagination, grouping, and all 11 usage endpoints against the raw API response. |
 | `app:vaults-test` | Test the Vaults API (beta): vaults and credentials of every auth type. |
 | `app:vector-store-create-delete-test` | Creates a vector store with no description and then deletes it |
+| `app:webhooks-test` | Test the Webhook Endpoints API: event types, create, list, retrieve, update, rotate secret, test and delete. |
 
 <!-- COMMANDS:END -->
