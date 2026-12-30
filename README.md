@@ -54,6 +54,7 @@
 | `app:responses-code-interpreter-test` | Command description |
 | `app:responses-compaction-test` | Test compaction. |
 | `app:responses-computer-test` | Test the Responses API computer tool: batched actions, the preview tool, screenshot replies and round trips. |
+| `app:responses-conversation-test` | Test that the conversation and the completion time of a response are kept when created, retrieved and streamed. |
 | `app:responses-function-test` | Test function calling with the responses endpoint. |
 | `app:responses-image-generation-test` | Command description |
 | `app:responses-input-file-url-test` | Test listing response input items and conversation items holding a file by url, a file by id, an image by file id and an image by url. |
@@ -63,6 +64,7 @@
 | `app:responses-mcp-test` | Test for Model Context Protocol (MCP) |
 | `app:responses-mcp-tool-search-test` | Test for Model Context Protocol (MCP) Tool Search |
 | `app:responses-nano-model-test` | Command description |
+| `app:responses-reasoning-settings-test` | Test that every reasoning setting of a response (context, mode, experimental) is kept when created, retrieved and streamed. |
 | `app:responses-service-tier-test` | Command description |
 | `app:responses-shell-test` | Test the Responses API shell tool: hosted containers, local execution, attached skills and streaming. |
 | `app:responses-stored-prompt-test` | Command description |
