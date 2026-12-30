@@ -27,6 +27,7 @@
 | `app:chat-image-test` | Test chat with image input. |
 | `app:chat-request-file-attachment-test` | Test chat with file attachment. |
 | `app:chat-stored-completions-test` | Test stored chat completions: create with store, retrieve, update metadata, list with filters and pagination, then delete. |
+| `app:chat-stream-audio-test` | Test streamed chat with audio output: delta.audio (id, data, transcript, expires_at) is kept on each chunk. |
 | `app:chat-stream-include-usage-test` | Command description |
 | `app:chatsearch-test` | Test chat with web search capabilities. |
 | `app:completion-streamed-test` | Stream test with usage inclusion. |
