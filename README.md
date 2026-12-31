@@ -35,6 +35,7 @@
 | `app:completion-streamed-test` | Stream test with usage inclusion. |
 | `app:completion-test` | Command description |
 | `app:container-file-object-test` | Command description |
+| `app:container-memory-network-test` | Test that the memory_limit and network_policy of a container are kept when created, retrieved and listed, and on the auto container of the code interpreter tool of a response when created, retrieved and streamed. |
 | `app:container-test` | Command description |
 | `app:content-provenance-checks-test` | Test the Content Provenance Checks API against a local image, local audio, a freshly generated image and an unsupported file. |
 | `app:conversation-test` | Comprehensive test of conversations. |
