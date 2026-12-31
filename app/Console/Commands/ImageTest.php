@@ -14,7 +14,7 @@ class ImageTest extends Command
     public function handle()
     {
         $response = OpenAI::images()->create([
-            'model' => 'gpt-image-1',
+            'model' => 'gpt-image-2',
             'prompt' => 'A cute baby sea otter',
             'size' => '1024x1024',
         ]);

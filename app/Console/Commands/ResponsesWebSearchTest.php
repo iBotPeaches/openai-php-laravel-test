@@ -14,7 +14,7 @@ class ResponsesWebSearchTest extends Command
     public function handle(): void
     {
         $response = OpenAI::responses()->create([
-            'model' => 'gpt-5',
+            'model' => 'gpt-5.4',
             'tools' => [
                 [
                     'type' => 'web_search_preview',

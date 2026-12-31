@@ -14,7 +14,7 @@ class CompletionTest extends Command
     public function handle()
     {
         $result = OpenAI::completions()->create([
-            'model' => 'gpt-3.5-turbo-instruct',
+            'model' => 'gpt-4o-mini',
             'prompt' => 'This is a test',
             'max_tokens' => 600,
             'temperature' => 0,

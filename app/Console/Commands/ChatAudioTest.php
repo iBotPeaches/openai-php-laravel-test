@@ -14,7 +14,7 @@ class ChatAudioTest extends Command
     public function handle(): int
     {
         $response = OpenAI::chat()->create([
-            'model' => 'gpt-4o-audio-preview-2025-06-03',
+            'model' => 'gpt-audio',
             'modalities' => ['text', 'audio'],
             'audio' => ['format' => 'mp3', 'voice' => 'nova'],
             'temperature' => 0.7,

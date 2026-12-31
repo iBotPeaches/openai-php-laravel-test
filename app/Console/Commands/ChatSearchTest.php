@@ -14,7 +14,7 @@ class ChatSearchTest extends Command
     public function handle()
     {
         $result = OpenAI::chat()->create([
-            'model' => 'gpt-4o-mini-search-preview',
+            'model' => 'gpt-5-search-api',
             'messages' => [
                 [
                     'role' => 'user',

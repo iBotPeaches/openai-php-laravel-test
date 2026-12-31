@@ -35,7 +35,7 @@ class ChatImageTest extends Command
                         [
                             'type' => 'image_url',
                             'image_url' => [
-                                'url' => 'https://upload.wikimedia.org/wikipedia/commons/thumb/d/dd/Gfp-wisconsin-madison-the-nature-boardwalk.jpg/2560px-Gfp-wisconsin-madison-the-nature-boardwalk.jpg',
+                                'url' => 'https://api.nga.gov/iiif/a2e6da57-3cd1-4235-b20e-95dcaefed6c8/full/!800,800/0/default.jpg',
                             ],
                         ],
                     ],

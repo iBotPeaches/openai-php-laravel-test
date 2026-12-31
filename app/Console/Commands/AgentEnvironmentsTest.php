@@ -91,7 +91,7 @@ class AgentEnvironmentsTest extends Command
             }
 
             if ($environmentId = $this->option('environment')) {
-                $this->testFiles($environments, $environmentId);
+                $this->checkFiles($environments, $environmentId);
             }
         } finally {
             // Delete the template.
@@ -124,7 +124,7 @@ class AgentEnvironmentsTest extends Command
         $this->printEnvironment($this->eventually(fn () => $environments->retrieve($environment->id)));
     }
 
-    private function test_files(AgentEnvironmentsContract $environments, string $environmentId): void
+    private function checkFiles(AgentEnvironmentsContract $environments, string $environmentId): void
     {
         $files = $environments->files();
 

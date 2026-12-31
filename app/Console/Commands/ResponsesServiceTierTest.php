@@ -14,7 +14,7 @@ class ResponsesServiceTierTest extends Command
     public function handle(): int
     {
         $response = OpenAI::responses()->create([
-            'model' => 'gpt-5',
+            'model' => 'gpt-5.4',
             'input' => 'What is the purpose of a culvert?',
             'safety_identifier' => 'openai-php-test-sdk',
             'service_tier' => 'flex',

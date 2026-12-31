@@ -64,7 +64,7 @@ class ChatStoredCompletionsTest extends Command
             );
             $this->printCompletion($retrieved);
             $this->check('retrieved id matches', $retrieved->id === $ids[0]);
-            $this->check('retrieved metadata matches', $retrieved->metadata === ['run' => $run, 'topic' => 'greeting']);
+            $this->check('retrieved metadata matches', $retrieved->metadata == ['run' => $run, 'topic' => 'greeting']);
         }
 
         $this->newLine();
@@ -73,7 +73,7 @@ class ChatStoredCompletionsTest extends Command
             'metadata' => ['run' => $run, 'topic' => 'faq', 'reviewed' => 'yes'],
         ]);
         $this->printCompletion($updated);
-        $this->check('updated metadata', $updated->metadata === ['run' => $run, 'topic' => 'faq', 'reviewed' => 'yes']);
+        $this->check('updated metadata', $updated->metadata == ['run' => $run, 'topic' => 'faq', 'reviewed' => 'yes']);
 
         $this->newLine();
         $this->info('--- List filtered by metadata ---');

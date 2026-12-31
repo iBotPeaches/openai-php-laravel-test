@@ -14,7 +14,7 @@ class ResponsesNanoModelTest extends Command
     public function handle(): int
     {
         $response = OpenAI::responses()->create([
-            'model' => 'gpt-5-nano',
+            'model' => 'gpt-5.4-nano',
             'instructions' => 'Extremely precise brief answers intended for someone with OSHA training.',
             'input' => 'What is the purpose of a culvert?',
             'previous_response_id' => null,

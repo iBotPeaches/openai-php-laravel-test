@@ -18,7 +18,7 @@ class ImageStreamEditTest extends Command
         $prompt = 'Blend these two images';
 
         $stream = OpenAI::images()->editStreamed([
-            'model' => 'gpt-image-1',
+            'model' => 'gpt-image-2',
             'prompt' => $prompt,
             'image' => [
                 $image1,

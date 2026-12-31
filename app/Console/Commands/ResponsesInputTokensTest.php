@@ -8,7 +8,7 @@ use OpenAI\Responses\Responses\InputTokenCountResponse;
 
 class ResponsesInputTokensTest extends Command
 {
-    protected $signature = 'app:responses-input-tokens-test {--model=gpt-5-nano}';
+    protected $signature = 'app:responses-input-tokens-test {--model=gpt-5.4-nano}';
 
     protected $description = 'Test the Responses API input token count endpoint against string, message and tool input, and compare it with a real response.';
 

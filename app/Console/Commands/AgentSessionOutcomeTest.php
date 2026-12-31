@@ -45,8 +45,8 @@ class AgentSessionOutcomeTest extends Command
     public function handle(ClientContract $client): int
     {
         $failures = [
-            ...($this->option('skip-outcome') ? [] : $this->testOutcome($client)),
-            ...($this->option('skip-budget') ? [] : $this->testBudget($client)),
+            ...($this->option('skip-outcome') ? [] : $this->runOutcome($client)),
+            ...($this->option('skip-budget') ? [] : $this->runBudget($client)),
         ];
 
         $this->newLine();
@@ -69,7 +69,7 @@ class AgentSessionOutcomeTest extends Command
      *
      * @return list<string>
      */
-    private function test_outcome(ClientContract $client): array
+    private function runOutcome(ClientContract $client): array
     {
         $sessions = $client->agents()->sessions();
         $maxIterations = (int) $this->option('max-iterations');
@@ -191,7 +191,7 @@ class AgentSessionOutcomeTest extends Command
      *
      * @return list<string>
      */
-    private function test_budget(ClientContract $client): array
+    private function runBudget(ClientContract $client): array
     {
         $sessions = $client->agents()->sessions();
         $limit = (int) $this->option('budget-limit');

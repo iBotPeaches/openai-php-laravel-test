@@ -14,7 +14,7 @@ class ResponsesCodeInterpreterBackgroundTest extends Command
     public function handle(): int
     {
         $response = OpenAI::responses()->create([
-            'model' => 'o3-deep-research',
+            'model' => 'gpt-5.4',
             'instructions' => 'You are a personal math tutor. When asked a math question, write and run code to answer the question.',
             'input' => 'I need to solve the equation 3x + 11 = 14. Can you help me?',
             'stream' => false,

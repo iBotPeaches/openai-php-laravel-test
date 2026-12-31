@@ -16,7 +16,7 @@ class ImageEditTest extends Command
         $imageResource = fopen(storage_path('samples/logo_small.png'), 'r');
 
         $response = OpenAI::images()->edit([
-            'model' => 'gpt-image-1',
+            'model' => 'gpt-image-2',
             'image' => $imageResource,
             'prompt' => 'Turn everything blue (that was black)',
             'n' => 1,

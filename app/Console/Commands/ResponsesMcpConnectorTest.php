@@ -14,7 +14,7 @@ class ResponsesMcpConnectorTest extends Command
     public function handle(): int
     {
         $response = OpenAI::responses()->create([
-            'model' => 'gpt-5',
+            'model' => 'gpt-5.4',
             'tools' => [
                 [
                     'type' => 'mcp',
