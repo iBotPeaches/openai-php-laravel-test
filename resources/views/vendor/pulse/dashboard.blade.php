@@ -16,4 +16,8 @@
     <livewire:pulse.slow-jobs cols="6" />
 
     <livewire:pulse.slow-outgoing-requests cols="6" />
+
+    <livewire:openai.pulse.requests type="endpoint" cols="6" />
+
+    <livewire:openai.pulse.requests type="user" cols="6" />
 </x-pulse>

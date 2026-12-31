@@ -232,5 +232,20 @@ return [
                 '#^/telescope#', // Telescope dashboard...
             ],
         ],
+
+        \OpenAI\Laravel\Pulse\Recorders\OpenAIRequests::class => [
+            'enabled' => env('PULSE_OPENAI_REQUESTS_ENABLED', true),
+            'sample_rate' => env('PULSE_OPENAI_REQUESTS_SAMPLE_RATE', 1),
+            'ignore' => [],
+            'groups' => [
+                '/(.*)\/(asst_)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3',
+                '/(.*)\/(file-)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3',
+                '/(.*)\/(ft-)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3',
+                '/(.*)\/(thread_)[0-9a-zA-Z]*(.*)\/(run_)[0-9a-zA-Z]*(.*)\/(step_)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3/\4*\5/\6*\7',
+                '/(.*)\/(thread_)[0-9a-zA-Z]*(.*)\/(run_)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3/\4*\5',
+                '/(.*)\/(thread_)[0-9a-zA-Z]*(.*)\/(msg_)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3/\4*\5',
+                '/(.*)\/(thread_)[0-9a-zA-Z]*(.*)/' => '\1/\2*\3',
+            ],
+        ],
     ],
 ];
