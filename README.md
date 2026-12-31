@@ -60,6 +60,7 @@
 | `app:responses-computer-test` | Test the Responses API computer tool: batched actions, the preview tool, screenshot replies and round trips. |
 | `app:responses-conversation-test` | Test that the conversation and the completion time of a response are kept when created, retrieved and streamed. |
 | `app:responses-function-test` | Test function calling with the responses endpoint. |
+| `app:responses-image-generation-error-test` | Test that the error of a failed image generation call (moderation_blocked) is kept when created, retrieved, streamed and listed as an input item, and that a call that works has none. |
 | `app:responses-image-generation-test` | Command description |
 | `app:responses-input-file-url-test` | Test listing response input items and conversation items holding a file by url, a file by id, an image by file id and an image by url. |
 | `app:responses-input-tokens-test` | Test the Responses API input token count endpoint against string, message and tool input, and compare it with a real response. |
