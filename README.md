@@ -77,6 +77,7 @@
 | `app:responses-text-verbosity-test` | Test that the text verbosity of a response is read from text.verbosity when created, retrieved and streamed. |
 | `app:responses-tool-usage-prompt-cache-test` | Test that tool_usage, prompt_cache_options, prompt_cache_retention and prompt_cache_diagnostics of a response are kept when created, retrieved and streamed. |
 | `app:responses-vector-search-test` | Command description |
+| `app:responses-video-read-test` | Test the video_read tool: hosted reads (create, retrieve, input items, stream) and client reads answered with ffmpeg. |
 | `app:responses-web-search-action-test` | Test that web search actions (search, open_page, find_in_page) keep their queries, url and pattern on create, retrieve, stream and input item listing. |
 | `app:responses-web-search-test` | Testing include of web search result sources |
 | `app:responses-web-search-tool-test` | Test that the web search tool of a response keeps its filters, external_web_access and return_token_budget, and still parses without a search_context_size. |
