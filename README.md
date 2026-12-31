@@ -60,6 +60,7 @@
 | `app:responses-compaction-test` | Test compaction. |
 | `app:responses-computer-test` | Test the Responses API computer tool: batched actions, the preview tool, screenshot replies and round trips. |
 | `app:responses-conversation-test` | Test that the conversation and the completion time of a response are kept when created, retrieved and streamed. |
+| `app:responses-function-output-content-test` | Test that a function call output holding text, images and files (instead of a plain string) is parsed on response input items and conversation items, and that a plain string output still works. |
 | `app:responses-function-test` | Test function calling with the responses endpoint. |
 | `app:responses-image-generation-error-test` | Test that the error of a failed image generation call (moderation_blocked) is kept when created, retrieved, streamed and listed as an input item, and that a call that works has none. |
 | `app:responses-image-generation-test` | Command description |
