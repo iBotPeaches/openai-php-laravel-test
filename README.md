@@ -14,6 +14,7 @@
 | `app:agent-environments-test` | Test the Agent Environments API (beta): templates, environments and files. |
 | `app:agent-history-stores-test` | Test Agent History Stores (beta): stores, and the sessions a store indexes through the history tool. |
 | `app:agent-memory-stores-test` | Test Agent Memory Stores (beta): stores, notes and the optimistic locking of note revisions. |
+| `app:agent-session-outcome-test` | Test the outcome and budget events of an Agent Session stream (beta): outcome set, evaluations and their verdict, outcome cleared, and budget consumed percentage. |
 | `app:agent-session-stream-test` | Test Agent Session streaming (beta): create a session streamed, then stream the events of a follow-up turn. |
 | `app:agents-test` | Test the Agents API (beta): create, list, retrieve, update and delete. |
 | `app:assistant-reasoning-create` | Create and delete a reasoning assistant. |
