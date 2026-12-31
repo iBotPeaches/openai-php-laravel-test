@@ -19,6 +19,7 @@
         "ext-pdo": "*",
         "ext-zip": "*",
         "laravel/framework": "^13.0",
+        "laravel/pulse": "^1.12",
         "laravel/telescope": "^5.11",
         "laravel/tinker": "^3.0",
         "nyholm/psr7": "^1.8",
