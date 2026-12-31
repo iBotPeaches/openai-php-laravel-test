@@ -64,7 +64,7 @@
 | `app:responses-input-tokens-test` | Test the Responses API input token count endpoint against string, message and tool input, and compare it with a real response. |
 | `app:responses-mcp-connector-test` | Test for Model Context Protocol (MCP) via Connectors |
 | `app:responses-mcp-require-approval-test` | Test for Model Context Protocol (MCP) |
-| `app:responses-mcp-test` | Test for Model Context Protocol (MCP) |
+| `app:responses-mcp-test` | Test that the status of an MCP call and the type of its error are kept when created, retrieved, streamed and listed as input or conversation items. |
 | `app:responses-mcp-tool-search-test` | Test for Model Context Protocol (MCP) Tool Search |
 | `app:responses-nano-model-test` | Command description |
 | `app:responses-reasoning-settings-test` | Test that every reasoning setting of a response (context, mode, experimental) is kept when created, retrieved and streamed. |
