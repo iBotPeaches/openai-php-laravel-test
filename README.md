@@ -40,6 +40,7 @@
 | `app:content-provenance-checks-test` | Test the Content Provenance Checks API against a local image, local audio, a freshly generated image and an unsupported file. |
 | `app:conversation-test` | Comprehensive test of conversations. |
 | `app:decisions-test` | Test the Decisions API with predicate, choice and score questions over text and image input. |
+| `app:events-test` | Test that the client events reach Laravel: RequestHandled for each request, and StreamOpened for a streamed one |
 | `app:file-list-test` | Test listing files to confirm pagination fields are present. |
 | `app:file-upload-test` | Post browser-style uploads to the /upload form and hand them to the client in every way (the upload itself, path, string, stream, PSR-7, storage, File::from), checking the file name sent and whether the API takes it. |
 | `app:fine-tuning-test` | Command description |
