@@ -64,6 +64,7 @@
 | `app:responses-code-interpreter-test` | Command description |
 | `app:responses-compaction-test` | Test compaction. |
 | `app:responses-computer-test` | Test the Responses API computer tool: batched actions, the preview tool, screenshot replies and round trips. |
+| `app:responses-configuration-update-test` | Test that a configuration_update item (reasoning, text format, tools) is parsed in the input items of a response and in conversation items, and that the response around it still parses when created, retrieved and streamed (openai-php/client#959). |
 | `app:responses-conversation-test` | Test that the conversation and the completion time of a response are kept when created, retrieved and streamed. |
 | `app:responses-function-output-content-test` | Test that a function call output holding text, images and files (instead of a plain string) is parsed on response input items and conversation items, and that a plain string output still works. |
 | `app:responses-function-test` | Test function calling with the responses endpoint. |
