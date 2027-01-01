@@ -48,6 +48,7 @@
 | `app:image-edit-test` | Command description |
 | `app:image-svg-usage-test` | Test that svg_usage is kept on the image generation response, the image edit response and the image_generation_call item of a response (openai-php/client#952). |
 | `app:image-test` | Command description |
+| `app:inline-moderation-test` | Test that the moderation results of the moderation option are kept on a response (created, retrieved, streamed, in the background) and on a chat (created, streamed), as a result or as an error (openai-php/client#956). |
 | `app:model-test` | List available models from OpenAI |
 | `app:moderation-test` | Command description |
 | `app:multipart-nested-params-test` | Test nested parameters of multipart requests: keyed objects, numeric values and lists. |
