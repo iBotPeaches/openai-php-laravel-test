@@ -44,6 +44,7 @@
 | `app:file-list-test` | Test listing files to confirm pagination fields are present. |
 | `app:file-upload-test` | Post browser-style uploads to the /upload form and hand them to the client in every way (the upload itself, path, string, stream, PSR-7, storage, File::from), checking the file name sent and whether the API takes it. |
 | `app:fine-tuning-test` | Command description |
+| `app:image-edit-state-test` | Test that encrypted_edit_state and generation_id of each image, and output_tokens_details of the usage, are kept when an image is created, edited and streamed (openai-php/client#957). |
 | `app:image-edit-stream-test` | Stream events for an image edit. |
 | `app:image-edit-test` | Command description |
 | `app:image-svg-usage-test` | Test that svg_usage is kept on the image generation response, the image edit response and the image_generation_call item of a response (openai-php/client#952). |
