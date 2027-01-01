@@ -83,6 +83,7 @@
 | `app:responses-stream-mcp-test` | Test for Model Context Protocol (MCP) |
 | `app:responses-test` | Command description |
 | `app:responses-text-verbosity-test` | Test that the text verbosity of a response is read from text.verbosity when created, retrieved and streamed. |
+| `app:responses-tool-output-list-test` | Test that a custom tool call output given as a list of text, images and files is parsed on response input items and conversation items, and that input_audio parts are parsed in tool call outputs. |
 | `app:responses-tool-usage-prompt-cache-test` | Test that tool_usage, prompt_cache_options, prompt_cache_retention and prompt_cache_diagnostics of a response are kept when created, retrieved and streamed. |
 | `app:responses-vector-search-test` | Command description |
 | `app:responses-video-read-test` | Test the video_read tool: hosted reads (create, retrieve, input items, stream) and client reads answered with ffmpeg. |
