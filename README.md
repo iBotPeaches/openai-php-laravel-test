@@ -46,6 +46,7 @@
 | `app:fine-tuning-test` | Command description |
 | `app:image-edit-stream-test` | Stream events for an image edit. |
 | `app:image-edit-test` | Command description |
+| `app:image-svg-usage-test` | Test that svg_usage is kept on the image generation response, the image edit response and the image_generation_call item of a response (openai-php/client#952). |
 | `app:image-test` | Command description |
 | `app:model-test` | List available models from OpenAI |
 | `app:moderation-test` | Command description |
