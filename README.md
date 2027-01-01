@@ -80,6 +80,7 @@
 | `app:responses-shell-test` | Test the Responses API shell tool: hosted containers, local execution, attached skills and streaming. |
 | `app:responses-stored-prompt-test` | Command description |
 | `app:responses-stream-code-interpreter-test` | Command description |
+| `app:responses-stream-mcp-item-id-test` | Test that the streamed MCP call and MCP list tools events keep their item_id and output_index, so the events of two MCP calls can be told apart (openai-php/client#955). |
 | `app:responses-stream-mcp-test` | Test for Model Context Protocol (MCP) |
 | `app:responses-test` | Command description |
 | `app:responses-text-verbosity-test` | Test that the text verbosity of a response is read from text.verbosity when created, retrieved and streamed. |
