@@ -87,6 +87,7 @@
 | `app:responses-stream-mcp-test` | Test for Model Context Protocol (MCP) |
 | `app:responses-test` | Command description |
 | `app:responses-text-verbosity-test` | Test that the text verbosity of a response is read from text.verbosity when created, retrieved and streamed. |
+| `app:responses-tool-async-test` | Test that the async field of function and custom tools (also inside a namespace) and of their calls is kept when a response is created, retrieved and streamed, and on input items and conversation items (openai-php/client#963). |
 | `app:responses-tool-output-list-test` | Test that a custom tool call output given as a list of text, images and files is parsed on response input items and conversation items, and that input_audio parts are parsed in tool call outputs. |
 | `app:responses-tool-usage-prompt-cache-test` | Test that tool_usage, prompt_cache_options, prompt_cache_retention and prompt_cache_diagnostics of a response are kept when created, retrieved and streamed. |
 | `app:responses-vector-search-test` | Command description |
