@@ -53,6 +53,7 @@
 | `app:realtime-client-secret-test` | Test GA realtime client secrets: create with defaults, a realtime voice session with expiry, and a transcription session. |
 | `app:realtime-token-test` | Command description |
 | `app:request-encoding-test` | Assert lists and booleans go over the wire like the official SDKs (key[]=, true/false) in queries and multipart bodies. |
+| `app:responses-additional-tools-test` | Test that an additional_tools item is parsed when a response is created, retrieved and streamed, and in its input items and conversation items. |
 | `app:responses-basic-test` | Test a basic response that uses the hosted clock tool, both plain and streamed. |
 | `app:responses-cache-write-tokens-test` | Test that the cache write tokens of a response (usage.input_tokens_details) are kept when created, retrieved and streamed. |
 | `app:responses-cancel-test` | Command description |
