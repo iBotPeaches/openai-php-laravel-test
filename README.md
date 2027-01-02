@@ -79,6 +79,7 @@
 | `app:responses-mcp-tool-search-test` | Test for Model Context Protocol (MCP) Tool Search |
 | `app:responses-nano-model-test` | Command description |
 | `app:responses-reasoning-settings-test` | Test that every reasoning setting of a response (context, mode, experimental) is kept when created, retrieved and streamed. |
+| `app:responses-search-sources-test` | Test that web search sources keep their name (type "api") and file search results keep their vector_store_id, on create and stream. |
 | `app:responses-service-tier-test` | Command description |
 | `app:responses-shell-test` | Test the Responses API shell tool: hosted containers, local execution, attached skills and streaming. |
 | `app:responses-stored-prompt-test` | Command description |
